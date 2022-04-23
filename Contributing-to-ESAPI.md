@@ -1,5 +1,5 @@
 # Contributing to ESAPI
-** THIS IS NOT AN OFFICIAL DOCUMENT!!  GO TO THE ESAPI PROJECT FOR THE REAL INFORMATION**
+**THIS IS NOT AN OFFICIAL DOCUMENT!!  GO TO THE ESAPI PROJECT FOR THE REAL INFORMATION**
 ## Getting Started:
     If you have not already done so, go back and read the section
     "Contributing to ESAPI legacy" in ESAPI's README.md file. It
