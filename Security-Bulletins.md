@@ -1,6 +1,6 @@
 **This content is borrowed from ESAPI project security bulletin 6.  This is not the official version of this document.**
 
-# Security Bulletin 6
+# CVE-2021-4104 Security Bulletin 6
 
 ## Summary
 
