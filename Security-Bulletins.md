@@ -57,6 +57,7 @@ security control library that makes it easier for programmers to write lower-ris
 applications. The ESAPI for Java library is designed to make it easier for programmers to 
 retrofit security into existing applications. ESAPI for Java also serves as a solid foundation 
 for new development.
+
 One of the security controls provided by ESAPI for Java is its provision for “safe logging” 
 which is designed as a defense against “CWE-117: Improper Output Neutralization for 
 Logs”. Traditionally, ESAPI 1.2 and 2.x, ESAPI has supported both Java’s standard 
@@ -71,6 +72,7 @@ ESAPI’s JUL support to bring it more in line with ESAPI’s Log4J logging form
 reason for the decision was not because of this Log4J CVE though; rather it was made 
 simply on the basis of Apache Log4J 1 being significantly past end-of-life and no longer 
 being supported.
+
 Also, as of ESAPI 2.2.1.0, ESAPI has annotated all ESAPI Log4J-related classes as 
 ‘@deprecated’. However, ESAPI’s deprecation policy is that the ESAPI development would 
 not delete any classes, methods, or fields marked as ‘@deprecated’ until either 2 years 
@@ -97,6 +99,7 @@ exposed to CVE-2021-4104 in a manner that makes this CVE exploitable? That is th
 question this analysis attempts to answer, but the TL;DR answer for those of you not 
 interested in the details is,
 “No, not unless you have your application configured in the following manner:
+
 1. You are using the deprecated ESAPI log4j logging
 2. You have changed your default log4j.xml configuration (or log4j.properfies 
 file, if you’re still doing that) file to use JMSAppender for one of its Appenders.
@@ -111,6 +114,7 @@ attacker can overwrite or otherwise alter your Log4J configuration file, then Lo
 subject to an Insesure Deserialization attack via JNDI lookups, resulting in remote code 
 execution. (Insecure Deserialization of untrusted data is essentially the root cause the 
 recent Log4J 2 CVE, CVE-2021-44228 (aka, Log4Shell).
+
 Even the default configuration log4j.xml file that is is provided under the GitHub releases 
 as part of the various ‘esapi-<version>-configuration.jar’ files only uses ConsoleAppender
 and is otherwise intentionally rather brain-dead to force client applications to more or less 
@@ -119,6 +123,7 @@ Thus, our conclusion is, if you refrain from using Apache Log4J’s JMSAppender 
 application should not be exploitable from this specific log4j CVE even if you still insist 
 using an unsupported Apache library that is way past its end-of-service date and that 
 ESAPI has deprecated.
+
 Despite that, the ESAPI development team still advises against configuring ESAPI.Logger 
 to use Log4J 1. That is why now we have deprecated the use of Log4J 1 in ESAPI. The mere
 fact that Log4J 1.x is unsupported means that there will be no further security patches for 
@@ -134,6 +139,7 @@ Composition Analysis (SCA) tools and/or services like OWASP Dependency Check,
 BlackDuck, Snyk, Veracode's SourceClear, GitHub, etc. will continue to give you warnings 
 that you may be required to explain to your management in order to justify continue using
 ESAPI in your application.
+
 Removing support for Log4J 1 completely from ESAPI would be in conflict with ESAPI’s 
 deprecation policy, which is now officially described in ESAPI’s README.md file, but which 
 has long been our unofficial policy dating back to ESAPI 2.0.0.0. You are encouraged to 
@@ -202,6 +208,7 @@ The ESAPI development team is also kicking around some ideas such as:
 comes out that warns that ESAPI log4j has been deprecated in release 
 2.2.1.0 and will be removed in the first release after the 2 year period (i.e., 
 after July 23, 2022).
+
 • GitHub Issue #609 - Changing the llog4j 1 dependency in ESAPI’s pom.xml to
 make the log4j 1.2.17 jar to have a scope of either ‘provided’ or ‘optional’ so 
 that ESAPI will no longer include it as a dependency. That is likely to have it’s
@@ -216,7 +223,7 @@ path
 Log4Shell, without which, serendipity would not have been as likely
 
 ## References
-https://nvd.nist.gov/vuln/detail/CVE-2021-4104
-GitHub Issue #534 (https://github.com/ESAPI/esapi-java-legacy/issues/534)
-GitHub Issue #609 (https://github.com/ESAPI/esapi-java-legacy/issues/609)
-GitHub Issue #610 (https://github.com/ESAPI/esapi-java-legacy/issues/610)
+- https://nvd.nist.gov/vuln/detail/CVE-2021-4104
+- GitHub Issue #534 (https://github.com/ESAPI/esapi-java-legacy/issues/534)
+- GitHub Issue #609 (https://github.com/ESAPI/esapi-java-legacy/issues/609)
+- GitHub Issue #610 (https://github.com/ESAPI/esapi-java-legacy/issues/610)
